@@ -21,3 +21,37 @@
 .purchase-preview{display:flex;gap:16px;align-items:center;margin:16px 0 24px}
 .purchase-preview img{width:84px;height:110px;object-fit:contain;flex-shrink:0}
 .purchase-preview p{font-size:14px;line-height:1.5;margin:6px 0}
+
+/* Responsive research prototype: the same purchase flow on mobile and desktop. */
+.desktop-brand,.desktop-menu,.desktop-purchase{display:none}
+@media(min-width:900px){
+ :root{background:#fff}#app{max-width:1440px;box-shadow:none;padding:0 40px 32px;min-height:100vh}
+ .top{height:88px;padding:0 8px;border-bottom:1px solid #eee;gap:24px;position:relative}
+ .top h1{font-size:21px;text-align:left;margin-right:auto}.top>.icon{order:0}.top .header-spacer{display:none}
+ .desktop-brand{display:block;order:1;margin-right:auto}.desktop-brand img{width:125px;height:auto;display:block}
+ .top h1{order:2}.desktop-menu{display:flex;order:3;gap:24px;margin-left:auto}.desktop-menu button{font-size:14px;padding:12px 0}
+ .header-actions{order:4;gap:16px}.cart-logo{display:none}
+ .product-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,0.85fr);gap:56px;padding:32px 0 0;align-items:start}
+ .product-layout .gallery{min-width:0;position:sticky;top:24px}
+ .gallery .gallery-slide img{height:min(72vh,780px);min-height:420px;aspect-ratio:auto;object-fit:contain}
+ .gallery-counter{right:12px}.gallery-arrow{border:1px solid #eee}
+ .product-info{padding:10px 0 24px;min-width:0}.product-heading{grid-template-columns:32px 1fr 32px;margin:0 0 28px}
+ .product-heading .brand-logo{height:34px;max-width:220px;margin:0 auto 15px}.name{font-size:18px;margin-bottom:12px}.price{font-size:20px}
+ .size-title{font-size:15px}.size-section .sizes{flex-wrap:wrap;overflow:visible}.size{width:60px;min-width:60px;min-height:54px}
+ .size-recommendation{font-size:14px}.desktop-purchase{display:flex;gap:12px;margin:22px 0}.desktop-purchase .btn{flex:1;min-height:50px}
+ .desktop-purchase .btn+.btn{margin:0}.product-sticky{display:none}.info-tabs button{font-size:14px}.tab-copy{font-size:14px}.specs dt,.specs dd{font-size:13px}
+ .delivery-inline{font-size:13px;margin:18px 0 26px}.city-block{margin-bottom:0}
+ .content{max-width:800px;margin:0 auto;padding:32px 24px}.cart-content{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,0.85fr);gap:0 48px;padding:24px 0}
+ .cart-count{grid-column:1/-1;text-align:left;font-size:15px;margin:0 0 24px}.cart-items{min-width:0}.cart-summary{align-self:start;position:sticky;top:24px}
+ .cart-item{display:flex;align-items:center;text-align:left;gap:28px;padding:24px;border-radius:12px}.cart-photo{flex:0 0 200px;min-height:210px}.cart-item .cart-photo>img{width:140px;height:180px;margin:0}
+ .cart-price{top:auto;bottom:0;left:0;right:auto;font-size:16px}.cart-tools{right:-2px;top:0;flex-direction:column}.cart-item .info{padding:10px 0}.cart-item .info .brand-logo{margin:0 0 20px;max-width:180px;height:26px}.cart-item .info p{font-size:14px}.cart-item .info .muted{font-size:13px;margin:12px 0}.outline-small{font-size:14px;min-height:40px;padding:8px 16px}
+ .cart-summary .note{margin-top:0}.summary .row{font-size:15px}.summary .emphasis{font-size:18px}
+ .sticky{position:static;transform:none;width:auto;max-width:752px;margin:0 auto;padding:10px 0 30px;background:#fff}.sticky .action-bar .btn{min-height:52px}
+ #app[data-page=cart]>.sticky{width:calc((100% - 48px) * .85 / 2.2);margin:0 0 0 auto;max-width:none}
+ .nav-only{max-width:none;margin:20px 0 0;border-top:1px solid #eee}.nav{max-width:700px;margin:0 auto}.nav button{font-size:12px;min-height:56px;gap:6px}
+ .sheet-backdrop{align-items:center;padding:32px}.sheet{max-width:520px;max-height:calc(100dvh - 64px);border-radius:16px;padding:28px}.sheet h2{margin-bottom:26px}.sheet header{top:16px;left:16px}
+ .intro{max-width:640px;margin:auto;min-height:calc(100vh - 90px);padding:56px 0}.intro h1{font-size:42px}.intro p{font-size:18px}.intro .btn{max-width:320px}.demo{height:34px}
+ .catalog-card{max-width:400px;display:block;margin:auto}.catalog-card>img{height:460px}.tabbar{padding:24px}.research{max-width:1100px;padding:48px 24px}
+ #toast{bottom:30px}
+}
+@media(min-width:900px) and (max-width:1100px){#app{padding-left:24px;padding-right:24px}.product-layout{gap:28px;grid-template-columns:minmax(0,1fr) minmax(340px,1fr)}.desktop-menu{gap:14px}.cart-content{gap:24px}.cart-item{gap:12px;padding:16px}.cart-photo{flex-basis:155px}}
