@@ -57,14 +57,13 @@ function deliveryLine(){
 function prepayLabel(n){return n===1?'за один размер':'за '+n+' размера'}
 const singleSizeOffer='Один размер — без предоплаты';
 const extraSizeTerms=scenario==='different'
-  ?'Если выберете несколько размеров, при оформлении оплатите все, кроме самого дорогого.'
-  :'За второй и каждый следующий размер — 100% предоплата.';
+  ?'При оформлении спишем полную стоимость всех выбранных размеров, кроме самого дорогого.'
+  :'За второй и каждый следующий размер — 100% предоплата при оформлении.';
 function extraButton(){
   const n=state.cart.length;
   if(n>=SIZES.length)return '';
   const ordinal=n<2?'второй':n===2?'третий':'четвёртый';
-  const terms=n<2?`<p class="small"><strong>${singleSizeOffer}</strong><br>${extraSizeTerms}</p>`:'';
-  return `${terms}<button class="extra-size" data-action="extra" aria-haspopup="dialog">Добавить ${ordinal} размер${n<2?'':' с полной предоплатой'} <span aria-hidden="true">+</span></button>`
+  return `<button class="extra-size" data-action="extra" aria-haspopup="dialog">Добавить ${ordinal} размер <span aria-hidden="true">+</span></button>`
 }
 function paymentInfo(){
   return `<button class="recommendation-info payment-info" data-action="payment-info" aria-haspopup="dialog" aria-label="Как проходит оплата и возврат"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg></button>`
@@ -80,9 +79,9 @@ function extraSheet(){
   const selected=[...base,...pending];
   const a=amounts(selected,variant,scenario);
   const first=base.length===1;
-  const explanation=first?`<p class="extra-copy"><strong>Один размер можно примерить без предоплаты.</strong> ${scenario==='different'?extraSizeTerms:'За каждый дополнительный размер спишем полную стоимость при оформлении.'} После примерки зачтём внесённую сумму и вернём лишнее на карту.</p>`:'';
+  const explanation=first?`<p class="extra-copy">${extraSizeTerms}</p><p class="extra-copy">После примерки зачтём предоплату за вещи, которые вы оставите. В течение суток вернём на карту разницу или всю сумму, если ничего не подойдёт.</p>`:'<p class="extra-copy">Каждый дополнительный размер оплачивается полностью при оформлении.</p>';
   const summary=a.prepay?`<div class="row"><span>Предоплата ${prepayLabel(selected.length-1)}</span><strong>${money(a.prepay)}</strong></div>`:'Выберите дополнительный размер';
-  return `<h2 id="sheetTitle">${first?'Размеры для примерки':'Дополнительные размеры'}</h2>${explanation}<p class="small">${state.cart.length?'Уже в корзине — '+base.join(', '):'Выбран размер '+state.selected}</p>${sizeButtons('extra')}<div class="extra-total" aria-live="polite">${summary}</div>${btn('Добавить в корзину','confirm-add','',pending.length?'':'disabled')}`
+  return `<h2 id="sheetTitle">${first?singleSizeOffer:'Дополнительные размеры'}</h2>${explanation}<p class="small">${state.cart.length?'Уже в корзине — '+base.join(', '):'Выбран размер '+state.selected}</p>${sizeButtons('extra')}<div class="extra-total" aria-live="polite">${summary}</div>${btn('Добавить в корзину','confirm-add','',pending.length?'':'disabled')}`
 }
 function sizeButtons(mode){
 const picked=s=>mode==='extra'?(pending.includes(s)||state.cart.includes(s)||(!state.cart.length&&state.selected===s)):state.selected===s;
